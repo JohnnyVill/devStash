@@ -2,13 +2,14 @@ import "server-only";
 
 import { prisma } from "@/lib/prisma";
 
-export async function getRecentCollections(userId: string) {
+export async function getCollections(userId: string) {
   const collections = await prisma.collection.findMany({
     where: { userId },
     orderBy: [{ updatedAt: "desc" }, { id: "asc" }],
-    take: 6,
     select: { id: true, name: true, description: true, isFavorite: true },
   });
+  if (!collections.length) return [];
+
   const typeCounts = await prisma.item.groupBy({
     by: ["collectionId", "typeId"],
     where: { userId, collectionId: { in: collections.map(collection => collection.id) } },
@@ -33,12 +34,4 @@ export async function getRecentCollections(userId: string) {
       contentTypes,
     };
   });
-}
-
-export async function getCollectionStats(userId: string) {
-  const [total, favorites] = await prisma.$transaction([
-    prisma.collection.count({ where: { userId } }),
-    prisma.collection.count({ where: { userId, isFavorite: true } }),
-  ]);
-  return { total, favorites };
 }

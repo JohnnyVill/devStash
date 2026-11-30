@@ -1,6 +1,11 @@
 import { Code, Code2, File, Image, Link, Link2, Sparkles, StickyNote, Terminal, type LucideIcon } from "lucide-react";
 
 export const TYPE_ICONS: Record<string, LucideIcon> = { Code, Code2, File, Image, Link, Link2, Sparkles, StickyNote, Terminal };
+
+export function getItemTypeSlug(name: string) {
+  return `${name.toLowerCase()}s`;
+}
+
 export const TYPE_COLORS: Record<string, string> = {
   "#3b82f6": "border-blue-500/60 text-blue-500",
   "#8b5cf6": "border-violet-500/60 text-violet-500",

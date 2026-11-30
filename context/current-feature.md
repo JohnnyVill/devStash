@@ -1,8 +1,8 @@
 ﻿# Current Feature
 
-## Dashboard Items
+## Stats & Sidebar
 
-Specification: [Dashboard Items Spec](features/dashboard-items-spec.md).
+Specification: [Stats & Sidebar Spec](features/stats-sidebar-spec.md).
 
 ## Status
 
@@ -10,15 +10,19 @@ Completed
 
 ## Goals
 
-- Replace mock pinned and recent item data in the dashboard main area with actual Neon database data using Prisma.
-- Create `src/lib/db/items.ts` with item data fetching functions and fetch items directly in a Server Component.
-- Hide the pinned items section entirely when there are no pinned items.
-- Derive each item card's icon and border from its item type.
-- Display item type tags and the other details currently shown on item cards.
-- Preserve the current layout and design; reference `context/screenshots/dashboard-ui-main.png` if needed.
-- Update the collection stats display as required by the specification.
+- Show database-backed stats in the dashboard main area while preserving the current design and layout.
+- Show system item types from the database in the sidebar with their icons and links to `/items/[typename]`.
+- Show database-backed favorite and recent collections. Keep the stars for favorites and use a colored circle for each recent collection based on its most-used item type.
+- Add a “View all collections” link to `/collections` below the collections list.
+- Extend the existing `src/lib/db/items.ts` with any database queries the feature requires, using `src/lib/db/collections.ts` as a reference.
 
 ## History
+
+- 2026-11-30: Marked **Stats & Sidebar** as Completed.
+
+- 2026-11-30: Implemented **Stats & Sidebar** on `feature/stats-sidebar`. Dashboard stats and navigation now use database records for the demo workspace. The sidebar shows system types, starred favorites, and the six most recently updated collections with dominant-type colors. Added the all-collections page and switched the existing item-type pages to database-backed listings. Lint, production build, and desktop and mobile Chrome checks passed.
+
+- 2026-11-30: Selected **Stats & Sidebar** as the current feature from the [Stats & Sidebar Spec](features/stats-sidebar-spec.md). Status: In Progress.
 
 - 2026-11-10: Completed **Dashboard Items** on `feature/dashboard-items`. Added server-only `src/lib/db/items.ts` with an owner-scoped Prisma query for items, type metadata, and owner-scoped tags. The dashboard Server Component fetches Demo User items alongside the existing collection data and passes serialized records to the interactive dashboard. Restored pinned and up to 10 recently updated items, hid empty pinned sections, and added database type icons, border colors, and type badges while preserving tags, favorites, pin indicators, descriptions, and dates. Item totals and favorites now reflect database records; collection statistics remain database-backed. Retained client-side search across the full fetched workspace, filters, sorting, and grid/list views. Sidebar, profile, and separate type routes remain mock-backed pending later work. Lint, production build including TypeScript, read-only Neon ordering/ownership/serialization checks, temporary empty/pinned/tag render checks, and Chrome checks at 1440px, 390px, and 320px passed. No schema changes or persistent test fixtures were needed.
 
