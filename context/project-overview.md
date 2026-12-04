@@ -3,9 +3,11 @@
 > **Store Smarter. Build Faster.**  
 > A centralized developer knowledge hub for snippets, AI prompts, notes, commands, files, images, and useful links.
 
-**Status:** Planning · **Updated:** October 6, 2026 · **Audience:** Product, engineering, and course development
+**Status:** MVP in development · **Updated:** December 3, 2026 · **Audience:** Product, engineering, and course development
 
-This document consolidates the original specifications into a buildable plan. Recommendations and unresolved decisions are labeled explicitly. The Prisma models are a design draft, not a deployed or migration-tested schema.
+The demo workspace has a database-backed dashboard, sidebar, collection listing, and item-type pages. The dashboard and sidebar still use the seeded Demo User while authentication is pending.
+
+This document consolidates the original specifications into a buildable plan. Recommendations and unresolved decisions are labeled explicitly. The data model below describes the planned product. The implemented Prisma schema lives in `prisma/schema.prisma`.
 
 ## 🧭 Contents
 
