@@ -30,6 +30,7 @@ import {
   TYPE_COLORS,
   TYPE_ICONS,
 } from "@/components/dashboard/item-type-presentation";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -43,6 +44,7 @@ interface NavigationEntry {
   color?: string;
   count?: number;
   href?: string;
+  showProBadge?: boolean;
 }
 
 interface SidebarProps {
@@ -82,7 +84,16 @@ function Sidebar({ filter, onSelect, groups }: SidebarProps) {
                     <span className="size-2 rounded-full bg-current" />
                   </span>
                 )}
-                <span className="flex-1 truncate">{entry.name}</span>
+                {entry.showProBadge ? (
+                  <span className="flex min-w-0 flex-1 items-center gap-2">
+                    <span className="truncate">{entry.name}</span>
+                    <Badge variant="outline" className="h-4 px-1.5 text-[9px] text-muted-foreground">
+                      PRO
+                    </Badge>
+                  </span>
+                ) : (
+                  <span className="flex-1 truncate">{entry.name}</span>
+                )}
                 {entry.count !== undefined && (
                   <span className="text-[10px] text-muted-foreground">
                     {entry.count}
@@ -314,14 +325,18 @@ export function Dashboard({
         count: itemCount,
         color: contentTypes[0]?.color ?? undefined,
       })),
-    types: itemTypes.map(({ id, name, icon, color }) => ({
-      id,
-      name: `${name.charAt(0).toUpperCase()}${name.slice(1)}s`,
-      icon: TYPE_ICONS[icon ?? ""] ?? File,
-      color: color ?? undefined,
-      href: `/items/${getItemTypeSlug(name)}`,
-      count: typeCounts.get(id) ?? 0,
-    })),
+    types: itemTypes.map(({ id, name, icon, color }) => {
+      const slug = getItemTypeSlug(name);
+      return {
+        id,
+        name: `${name.charAt(0).toUpperCase()}${name.slice(1)}s`,
+        icon: TYPE_ICONS[icon ?? ""] ?? File,
+        color: color ?? undefined,
+        href: `/items/${slug}`,
+        count: typeCounts.get(id) ?? 0,
+        showProBadge: slug === "files" || slug === "images",
+      };
+    }),
   };
   const visible = items
     .filter((item) => {
