@@ -1,17 +1,16 @@
-# Current Feature: Add Pro Badge to Side Bar
+# Current Feature
 
 ## Status
 
-In Progress
+Not Started
 
 ## Goals
 
-- Add a badge labeled `PRO` to both the Files and Images item types in the sidebar.
-- Use the shadcn/ui Badge component and keep the styling subtle.
+<!-- Add feature goals here. -->
 
 ## Notes
 
-Specification: [Add Pro Badge to Side Bar](features/add-pro-badge.md).
+<!-- Add feature notes here. -->
 
 ## History
 
@@ -58,3 +57,5 @@ Specification: [Add Pro Badge to Side Bar](features/add-pro-badge.md).
 - 2026-10-16: Implemented Dashboard UI Phase 1 on `feature/dashboard-phase-1`: initialized shadcn/ui, installed Button and Input, added `/dashboard` with a responsive dark shell, display-only top bar, and sidebar/main placeholders. Production build and ESLint passed; verified HTTP 200 and desktop/mobile layouts in headless Chrome.
 - 2026-10-16: Started Dashboard UI Phase 1 from the phase 1 specification.
 - 2026-10-16: Added typed dashboard mock data. Production build and ESLint passed. No UI changes were needed.
+
+- 2026-12-03: Completed **Add Pro Badge to Side Bar**. Added subtle, uppercase PRO badges to Files and Images in desktop and mobile navigation using shadcn/ui Badge. Lint, production build, and Chrome checks at 1440px and 390px passed.
